@@ -1,0 +1,37 @@
+POWER BI PRACTICE TASKS - SALES DATASET
+
+Load these CSV tables into Power BI: Customers, Products, Sales_Jan_Jun, Sales_Jul_Dec, and Regional_Targets.
+
+APPEND
+1. Append Sales_Jan_Jun and Sales_Jul_Dec into one table named Sales_Append.
+
+MERGE / RELATIONSHIPS
+2. Merge Sales_Append with Customers using CustomerID. Expand CustomerName, City, Region, Segment.
+3. Merge Sales_Append with Products using ProductID. Expand ProductName and Category.
+4. In the model, create relationships Sales_Append[CustomerID] -> Customers[CustomerID] and Sales_Append[ProductID] -> Products[ProductID].
+
+GROUP BY (Power Query)
+5. Group sales by Region and calculate Sum of SalesAmount.
+6. Group sales by Category and calculate Sum of Quantity and Sum of SalesAmount.
+7. Group by CustomerID and calculate total sales and order count.
+
+DAX / RANKX / IF
+8. Create Total Sales = SUM(Sales_Append[SalesAmount]).
+9. Create Total Quantity = SUM(Sales_Append[Quantity]).
+10. Create Average Order Value = DIVIDE([Total Sales], DISTINCTCOUNT(Sales_Append[OrderID])).
+11. Create a calculated column Order Size using IF: if SalesAmount >= 50000 then "High Value", otherwise "Regular".
+12. Create a calculated column Discount Flag using IF: if Discount > 0 then "Discounted", otherwise "No Discount".
+13. Create a measure Customer Sales Rank using RANKX(ALL(Customers[CustomerName]), [Total Sales], , DESC, DENSE).
+14. Create a measure Product Sales Rank using RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE).
+15. Create a measure Regional Sales Rank using RANKX(ALL(Customers[Region]), [Total Sales], , DESC, DENSE).
+
+CHARTS / DASHBOARD
+16. Create a clustered column chart: Month vs Total Sales.
+17. Create a bar chart: ProductName vs Total Sales, sorted descending.
+18. Create a donut chart: Sales by Category.
+19. Create a map (or filled map): Sales by City.
+20. Create cards for Total Sales, Total Quantity, and Average Order Value.
+21. Create a matrix with Region, Segment, Total Sales, and Customer Sales Rank.
+22. Compare Regional Sales against Regional_Targets using a merge or relationship and build a target comparison visual.
+
+Suggested model: Sales_Append (fact) with Customers and Products (dimensions), and Regional_Targets.

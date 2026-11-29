@@ -1,0 +1,13 @@
+CustomerID,CustomerName,City,Region,Segment
+101,Aarav Sharma,Pune,West,Retail
+102,Diya Patel,Mumbai,West,Corporate
+103,Kabir Singh,Delhi,North,Retail
+104,Ananya Gupta,Jaipur,North,Corporate
+105,Rohan Mehta,Ahmedabad,West,Retail
+106,Sara Khan,Hyderabad,South,Corporate
+107,Ishaan Rao,Bengaluru,South,Retail
+108,Meera Iyer,Chennai,South,Retail
+109,Vivaan Das,Kolkata,East,Corporate
+110,Aditi Joshi,Nagpur,Central,Retail
+111,Arjun Verma,Lucknow,North,Retail
+112,Nisha Kapoor,Indore,Central,Corporate
